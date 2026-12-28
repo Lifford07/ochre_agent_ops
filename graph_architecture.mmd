@@ -1,0 +1,23 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	ingest_and_diagnose(ingest_and_diagnose)
+	financial_guardrail(financial_guardrail)
+	execute_fulfillment(execute_fulfillment)
+	compose_reply(compose_reply)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> ingest_and_diagnose;
+	execute_fulfillment --> compose_reply;
+	financial_guardrail -.-> compose_reply;
+	financial_guardrail -.-> execute_fulfillment;
+	ingest_and_diagnose -.-> compose_reply;
+	ingest_and_diagnose -.-> financial_guardrail;
+	compose_reply --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
